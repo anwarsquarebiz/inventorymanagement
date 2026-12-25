@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Metal;
 use App\Models\Stock;
 use App\Models\ProductCategorization;
 use Illuminate\Http\Request;
@@ -21,10 +22,12 @@ class StockController extends Controller
         }
         
         $productCategorizations = ProductCategorization::orderBy('name')->get();
+        $metals = Metal::orderBy('name')->get(['id', 'name']);
 
         return Inertia::render('Stocks/Edit', [
             'stock' => $stock,
             'productCategorizations' => $productCategorizations,
+            'metals' => $metals,
         ]);
     }
 

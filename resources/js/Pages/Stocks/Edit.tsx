@@ -31,12 +31,18 @@ interface ProductCategorization {
     name: string
 }
 
+interface Metal {
+    id: number
+    name: string
+}
+
 interface StockEditProps {
     stock: Stock
     productCategorizations: ProductCategorization[]
+    metals: Metal[]
 }
 
-export default function Edit({ stock, productCategorizations }: StockEditProps) {
+export default function Edit({ stock, productCategorizations, metals = [] }: StockEditProps) {
     // Ensure stock_no is always available
     const stockNo = stock?.stock_no || '';
 
@@ -223,12 +229,7 @@ export default function Edit({ stock, productCategorizations }: StockEditProps) 
         });
     };
 
-    const metalOptions = [
-        'White Gold (WG)',
-        'Yellow Gold (YG)',
-        'Platinum',
-        '9kt',
-    ];
+    const metalOptions = metals.map((metal) => metal.name);
 
     const productOptions = [
         'Diamonds',
